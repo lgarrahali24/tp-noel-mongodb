@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193f35">
+  <title>Noël solidaire · La collecte de jouets</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#collecte">Aller au contenu</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#collecte"><span class="brand-mark" aria-hidden="true">❄︎</span>Noël solidaire</a>
+      <nav aria-label="Navigation principale">
+        <a href="#formulaire">Faire un don</a>
+        <a href="#dons-recus">Dons reçus</a>
+        <a href="#souhaits">Souhaits</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="postcard" id="collecte" aria-labelledby="titre-collecte">
+      <img class="postcard-art" src="/sapin-de-noel.jpg" width="1200" height="800" alt="" fetchpriority="high">
+      <div class="postcard-content">
+        <h1 id="titre-collecte">La collecte <em>de Noël</em></h1>
+        <dl id="indicateur-collecte" class="totaux">
+          <div><dt>Jouets collectés</dt><dd id="total-collecte">…</dd></div>
+          <div><dt>Souhaits des enfants</dt><dd id="total-souhaits">…</dd></div>
+        </dl>
+        <p id="statut-collecte" class="statut" role="status"></p>
+      </div>
+    </section>
+
+    <div class="collecte-grid">
+      <section class="panel" id="formulaire" aria-labelledby="titre-form">
+        <div class="panel-title">
+          <span class="pictogramme picto-cadeau" aria-hidden="true"></span>
+          <h2 id="titre-form">Proposer un don</h2>
+        </div>
+        <form id="form-don">
+          <div class="champs">
+            <label>Donneur<input name="donneur" placeholder="Nom du donneur" required></label>
+            <label>Produit<input name="produit" placeholder="Nom du jouet" required></label>
+            <label>Catégorie
+              <select name="categorie" id="categorie-don" required>
+                <option value="">Choisir une catégorie</option>
+              </select>
+            </label>
+            <label>Quantité<input name="quantite" type="number" min="1" step="1" value="1" required></label>
+          </div>
+          <button type="submit" id="envoyer-don" disabled><span aria-hidden="true">＋</span> Enregistrer le don</button>
+        </form>
+        <p id="message-don" class="statut" role="status"></p>
+      </section>
+
+      <section class="panel" id="dons-recus" aria-labelledby="titre-dons">
+        <div class="panel-title">
+          <span class="pictogramme picto-liste" aria-hidden="true"></span>
+          <h2 id="titre-dons">Dons reçus</h2>
+        </div>
+        <div class="filtre">
+          <label for="filtre-dons">Catégorie</label>
+          <select id="filtre-dons"><option value="">Toutes les catégories</option></select>
+        </div>
+        <div class="table-wrap">
+          <table aria-labelledby="titre-dons">
+            <thead>
+              <tr><th scope="col">Donneur</th><th scope="col">Produit</th><th scope="col">Catégorie</th><th scope="col">Quantité</th><th scope="col">Date de réception</th><th scope="col">Actions</th></tr>
+            </thead>
+            <tbody id="liste-dons"></tbody>
+          </table>
+        </div>
+        <p id="statut-liste-dons" class="statut" role="status"></p>
+        <p id="message-action" class="statut" role="status"></p>
+      </section>
+    </div>
+
+    <section id="souhaits" aria-labelledby="titre-souhaits">
+      <h2 class="section-title" id="titre-souhaits">Les souhaits des enfants</h2>
+      <div class="souhaits-grid">
+        <section class="panel" aria-labelledby="titre-produits">
+          <h3 id="titre-produits">Les 10 produits les plus demandés</h3>
+          <ol id="liste-produits" class="classement produits"></ol>
+        </section>
+        <section class="panel" aria-labelledby="titre-categories">
+          <h3 id="titre-categories">Souhaits par catégorie</h3>
+          <ol id="liste-categories" class="classement categories"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+  <dialog id="edition-don" aria-labelledby="titre-edition">
+    <h2 id="titre-edition">Modifier le don</h2>
+    <p id="produit-edition"></p>
+    <form id="form-edition">
+      <div class="champs">
+        <label>Donneur<input name="donneur" required autofocus></label>
+        <label>Quantité<input name="quantite" type="number" min="1" max="2147483647" step="1" required></label>
+      </div>
+      <p id="erreur-edition" class="statut" role="status"></p>
+      <div class="actions-edition">
+        <button type="button" class="secondaire" id="annuler-edition">Annuler</button>
+        <button type="submit">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

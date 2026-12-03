@@ -1,0 +1,18 @@
+name: tp-noel-solidaire
+services:
+  mongodb:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - lettres_mongodb:/data/db
+      - ./mongo/importer.js:/tp/importer.js:ro
+      - ./dataset-mongodb-liste-noel/lettres:/tp/lettres:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--norc", "--eval", "quit(db.adminCommand({ping:1}).ok === 1 ? 0 : 1)"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 15s
+volumes:
+  lettres_mongodb:

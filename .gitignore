@@ -1,0 +1,7 @@
+node_modules/
+/donnees-locales/
+/dataset-mongodb-liste-noel/lettres/
+.env
+.env.*
+!.env.example
+npm-debug.log*
